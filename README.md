@@ -122,11 +122,11 @@ computer.
   records prices around the clock, serves several devices and includes a
   web page for phone and browser. You run it at your own responsibility: many providers do not allow prices to be stored or passed on to other people, or only with their consent. Check with your provider before you give others access.
 
-## Why there is a public edition
+## Why Tickwerk ships without a price source
 
 Tickwerk was built for personal use. Price data, however, belongs to the
 exchanges and data providers, and their terms generally do not allow the
-data to be passed on together with a program. So the public edition is the
+data to be passed on together with a program. So Tickwerk is the
 tool without the data: it ships with no price source. You add a provider
 where you have your own access, usually with a free key, and use its data
 under its terms. European Central Bank exchange rates are freely available
