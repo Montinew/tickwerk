@@ -33,7 +33,7 @@ und bleiben beim Aktualisieren und Entfernen erhalten.
 
 ## Erster Start
 
-Diese Ausgabe bringt keine Kursquelle mit. Richte zuerst über „Quellen“ in
+Tickwerk bringt keine Kursquelle mit. Richte zuerst über „Quellen“ in
 der Kopfzeile einen Anbieter ein, sonst findet die Suche nichts; siehe
 [Kursquellen](#kursquellen).
 
