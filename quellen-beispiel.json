@@ -1,0 +1,65 @@
+// Beispiel für quellen.json. Die Datei liegt neben der Datenbank tickwerk.db
+// (siehe Hilfe, Seite „Datenquellen“, Abschnitt „Kursquellen einrichten“).
+// Die Reihenfolge ist der Vorrang: Der Kurs kommt von der ersten Quelle, die ihn liefert.
+{
+  "quellen": [
+
+    // Twelve Data: kostenloser Schlüssel von https://twelvedata.com/ (8 Abrufe je Minute, 800 je Tag;
+    // Echtzeit nur für US-Aktien). Mit dem Schlüssel "demo" funktionieren einzelne Papiere wie AAPL.
+    {
+      "art": "json",
+      "name": "Twelve Data",
+      "schluessel": "demo",
+      "mindestabstandSekunden": 120,
+      "kurs": {
+        "url": "https://api.twelvedata.com/quote?symbol={symbol}&apikey={schluessel}",
+        "letzter": "close",
+        "zeit": "timestamp",
+        "waehrung": "currency"
+      },
+      "kerzen": {
+        "url": "https://api.twelvedata.com/time_series?symbol={symbol}&interval={aufloesung}&start_date={von}&end_date={bis}&timezone=UTC&outputsize=5000&apikey={schluessel}",
+        "liste": "values",
+        "zeit": "datetime",
+        "eroeffnung": "open",
+        "hoch": "high",
+        "tief": "low",
+        "schluss": "close",
+        "umsatz": "volume",
+        "datumsformat": "yyyy-MM-dd HH:mm:ss",
+        "aufloesungen": { "M1": "1min", "M5": "5min", "H1": "1h", "D1": "1day" }
+      },
+      "suche": {
+        "url": "https://api.twelvedata.com/symbol_search?symbol={suchbegriff}&apikey={schluessel}",
+        "liste": "data",
+        "symbol": "symbol",
+        "name": "instrument_name",
+        "waehrung": "currency",
+        "boerse": "exchange",
+        "art": "instrument_type"
+      }
+    }
+
+    // Finnhub: kostenloser Schlüssel von https://finnhub.io/ (60 Abrufe je Minute, Echtzeit nur für
+    // US-Aktien). Nach der Dokumentation des Anbieters beschrieben, nicht gegen den Dienst geprüft.
+    // ,{
+    //   "art": "json",
+    //   "name": "Finnhub",
+    //   "schluessel": "DEIN-SCHLUESSEL",
+    //   "mindestabstandSekunden": 15,
+    //   "kurs": {
+    //     "url": "https://finnhub.io/api/v1/quote?symbol={symbol}&token={schluessel}",
+    //     "letzter": "c",
+    //     "zeit": "t",
+    //     "waehrung": "=USD"
+    //   },
+    //   "suche": {
+    //     "url": "https://finnhub.io/api/v1/search?q={suchbegriff}&token={schluessel}",
+    //     "liste": "result",
+    //     "symbol": "symbol",
+    //     "name": "description",
+    //     "art": "type"
+    //   }
+    // }
+  ]
+}
